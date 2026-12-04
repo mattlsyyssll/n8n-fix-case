@@ -1,0 +1,16 @@
+stage: before   workflow: workflow-before.json   leads sent: 10
+16:19:22 POST /webhook/lead-form Contact 01 -> HTTP 200 (560 ms)
+16:19:22 POST /webhook/lead-form Contact 02 -> HTTP 200 (31 ms)
+16:19:22 POST /webhook/lead-form Contact 03 -> HTTP 200 (37 ms)
+16:19:22 POST /webhook/lead-form Contact 04 -> HTTP 200 (28 ms)
+16:19:22 POST /webhook/lead-form Contact 05 -> HTTP 200 (27 ms)
+16:19:22 POST /webhook/lead-form Contact 06 -> HTTP 200 (28 ms)
+16:19:22 POST /webhook/lead-form Contact 07 -> HTTP 200 (30 ms)
+16:19:22 POST /webhook/lead-form Contact 08 -> HTTP 200 (26 ms)
+16:19:22 POST /webhook/lead-form Contact 09 -> HTTP 200 (33 ms)
+16:19:22 POST /webhook/lead-form Contact 10 -> HTTP 200 (22 ms)
+n8n executions: 10 success, 0 error
+enrichment service: 0 ok, 0 answered 401
+CRM store: 0 contacts saved, 0 calls answered 429
+team notices: 0 'New lead', 10 'Lead without email'
+RESULT before: 0 of 10 leads in the CRM

@@ -1,0 +1,16 @@
+n8n lead form workflow, run in n8n 2.49.9 against local stand-in services, same 10 leads
+
+                                    before  step 1   after
+leads sent to the webhook               10      10      10
+leads saved in the CRM                   0       0      10
+team notice: New lead                    0       0      10
+team notice: Lead without email         10       0       0
+enrichment calls ok                      0       0      10
+enrichment calls refused (401)           0      10       0
+CRM calls refused (429), retried         0       0       3
+n8n runs: success                       10       0      10
+n8n runs: error                          0      10       0
+
+step before: 0 of 10 leads reached the CRM
+step 1 only (field fixed, token still expired): 0 of 10
+step after: 10 of 10 leads reached the CRM

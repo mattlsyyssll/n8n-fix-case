@@ -1,0 +1,51 @@
+{
+ "n8n_version": "2.49.9",
+ "before": {
+  "label": "before",
+  "sent": 10,
+  "stored": 0,
+  "notified_new": 0,
+  "notified_no_email": 10,
+  "enrich_ok": 0,
+  "enrich_401": 0,
+  "crm_429": 0,
+  "unknown_company": 0,
+  "exec_success": 10,
+  "exec_error": 0,
+  "webhook_codes": [
+   200
+  ]
+ },
+ "step1": {
+  "label": "step1",
+  "sent": 10,
+  "stored": 0,
+  "notified_new": 0,
+  "notified_no_email": 0,
+  "enrich_ok": 0,
+  "enrich_401": 10,
+  "crm_429": 0,
+  "unknown_company": 0,
+  "exec_success": 0,
+  "exec_error": 10,
+  "webhook_codes": [
+   500
+  ]
+ },
+ "after": {
+  "label": "after",
+  "sent": 10,
+  "stored": 10,
+  "notified_new": 10,
+  "notified_no_email": 0,
+  "enrich_ok": 10,
+  "enrich_401": 0,
+  "crm_429": 3,
+  "unknown_company": 2,
+  "exec_success": 10,
+  "exec_error": 0,
+  "webhook_codes": [
+   200
+  ]
+ }
+}

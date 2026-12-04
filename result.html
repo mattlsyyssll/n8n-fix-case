@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead form fix result</title>
+<meta name="description" content="A lead form workflow in n8n saved 0 of 10 leads, then 10 of 10 after fix.">
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: oklch(94% 0.008 245);
+  --paper-2: oklch(90% 0.012 245);
+  --ink: oklch(20% 0.020 250);
+  --neutral-1: oklch(84% 0.012 245);
+  --neutral-2: oklch(60% 0.016 245);
+  --neutral-4: oklch(42% 0.018 250);
+  --accent: oklch(38% 0.135 250);
+  --bad: oklch(46% 0.170 28);
+  --good: oklch(42% 0.120 150);
+  --band-bg: oklch(22% 0.030 250);
+  --band-ink: oklch(94% 0.008 245);
+  --band-muted: oklch(78% 0.014 245);
+  --band-rule: oklch(40% 0.030 250);
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", serif;
+  --font-body: "Avenir Next", "Segoe UI Variable Text", "Segoe UI", Seravek, "Gill Sans Nova", Ubuntu, Calibri, sans-serif;
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.375rem;
+  --text-xl: 2rem;
+  --text-2xl: clamp(2.25rem, 3.4vw + 1rem, 3.5rem);
+  --text-num: clamp(7rem, 15vw, 11.5rem);
+  --sp-1: 0.25rem; --sp-2: 0.5rem; --sp-3: 0.75rem; --sp-4: 1rem; --sp-6: 1.5rem;
+  --sp-8: 2rem; --sp-12: 3rem; --sp-16: 4rem; --sp-24: 6rem; --sp-36: 9rem;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --radius: 2px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: oklch(15% 0.014 250);
+    --paper-2: oklch(19% 0.016 250);
+    --ink: oklch(94% 0.008 245);
+    --neutral-1: oklch(30% 0.016 250);
+    --neutral-2: oklch(52% 0.018 250);
+    --neutral-4: oklch(76% 0.014 245);
+    --accent: oklch(78% 0.110 245);
+    --bad: oklch(72% 0.150 28);
+    --good: oklch(76% 0.130 150);
+    --band-bg: oklch(21% 0.022 250);
+    --band-ink: oklch(94% 0.008 245);
+    --band-muted: oklch(76% 0.014 245);
+    --band-rule: oklch(34% 0.022 250);
+  }
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-size: var(--text-base); line-height: 1.6;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+@media (prefers-color-scheme: dark) { body { font-weight: 350; } }
+h1, h2, h3, p, ol, ul, dl, dd { margin: 0; }
+.wrap { max-width: 80rem; margin-inline: auto; padding-inline: var(--gutter); }
+.mast { border-bottom: 1px solid var(--neutral-1); }
+.mast .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-1) var(--sp-6); padding-block: var(--sp-4); font-size: var(--text-sm); color: var(--neutral-4); }
+.mast b { color: var(--ink); font-weight: 600; }
+#hero { background: var(--paper); max-width: 56rem; padding-block: var(--sp-16) var(--sp-24); }
+.kicker { font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+h1 { font-family: var(--font-display); font-weight: 600; font-size: var(--text-2xl); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; margin-top: var(--sp-4); max-width: 22ch; }
+.lede { margin-top: var(--sp-6); max-width: 60ch; font-size: var(--text-lg); line-height: 1.5; text-wrap: pretty; color: var(--ink); }
+.pair { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sp-8) var(--sp-12); margin-top: var(--sp-16); }
+.stat { flex: 1 1 18rem; min-width: 0; }
+.stat .label { font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.stat.before .label, .stat.before .big-num { color: var(--bad); }
+.stat.after .label, .stat.after .big-num { color: var(--good); }
+.big-num { display: flex; align-items: baseline; gap: var(--sp-3); font-family: var(--font-display); font-weight: 700; font-size: var(--text-num); line-height: 0.95; letter-spacing: -0.04em; margin-top: var(--sp-2); }
+.stat .what { margin-top: var(--sp-3); font-size: var(--text-lg); color: var(--neutral-4); max-width: 26ch; text-wrap: pretty; }
+.squares { display: grid; grid-template-columns: repeat(10, 1.25rem); gap: var(--sp-1); margin-top: var(--sp-4); }
+.stat.before { --stat: var(--bad); }
+.stat.after { --stat: var(--good); }
+.squares i { width: 1.25rem; height: 1.25rem; border-radius: var(--radius); border: 2px solid var(--stat); }
+.squares i.on { background: var(--stat); }
+.squares-note { font-size: var(--text-sm); color: var(--neutral-4); margin-top: var(--sp-2); }
+#ledger { background: var(--paper-2); padding-block: var(--sp-16); }
+h2 { font-family: var(--font-display); font-weight: 600; font-size: var(--text-xl); line-height: 1.15; letter-spacing: -0.015em; text-wrap: balance; }
+.sec-note { margin-top: var(--sp-2); max-width: 60ch; color: var(--neutral-4); text-wrap: pretty; }
+.rows { max-width: 52rem; margin-top: var(--sp-8); border-top: 2px solid var(--ink); }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) 6rem 6rem; align-items: baseline; gap: var(--sp-4); padding-block: var(--sp-4); border-bottom: 1px solid var(--neutral-1); }
+.row.head { padding-block: var(--sp-2); font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--neutral-4); }
+.row.head span:nth-child(n+2), .row .n { text-align: right; }
+.row .t { text-wrap: pretty; }
+.row .t small { display: block; font-size: var(--text-sm); color: var(--neutral-4); }
+.row .n { font-family: var(--font-display); font-weight: 700; font-size: var(--text-xl); line-height: 1; }
+.row .n.bad { color: var(--bad); }
+.row .n.good { color: var(--good); }
+.row .n.flat { color: var(--ink); }
+#stages { padding-block: var(--sp-24); }
+.stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); padding-block: var(--sp-8); border-top: 1px solid var(--neutral-1); }
+.stage:first-of-type { margin-top: var(--sp-8); border-top: 2px solid var(--ink); }
+.stage .tag { margin: 0; font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+.stage h3 { font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); line-height: 1.25; margin-top: var(--sp-1); text-wrap: balance; }
+.stage p { color: var(--neutral-4); margin-top: var(--sp-2); max-width: 50ch; text-wrap: pretty; }
+.stage dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-1) var(--sp-4); align-content: start; }
+.stage dt { font-family: var(--font-display); font-weight: 700; font-size: var(--text-xl); line-height: 1.2; text-align: right; min-width: 2.5ch; }
+.stage dd { align-self: center; text-wrap: pretty; }
+.stage .bad { color: var(--bad); }
+.stage .good { color: var(--good); }
+.stage .flat { color: var(--ink); }
+@media (min-width: 56rem) {
+  .stage { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: var(--sp-12); }
+}
+#close { background: var(--band-bg); color: var(--band-ink); padding-block: var(--sp-24); }
+#close h2 { color: var(--band-ink); }
+#close .sec-note { color: var(--band-muted); }
+.fixes { list-style: none; padding: 0; margin-top: var(--sp-8); border-top: 1px solid var(--band-rule); counter-reset: fix; }
+.fixes li { counter-increment: fix; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); align-items: baseline; gap: var(--sp-8); padding-block: var(--sp-6); border-bottom: 1px solid var(--band-rule); }
+.fixes li::before { content: counter(fix); font-family: var(--font-display); font-weight: 700; font-size: 2.5rem; line-height: 1; color: var(--band-ink); text-align: left; }
+.fixes b { display: block; font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); line-height: 1.25; color: var(--band-ink); }
+.fixes span { display: block; margin-top: var(--sp-1); color: var(--band-muted); text-wrap: pretty; }
+.real { display: grid; gap: var(--sp-8) var(--sp-12); margin-top: var(--sp-36); max-width: 52rem; }
+@media (min-width: 56rem) { .real { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.fixes { max-width: 52rem; }
+.real h3 { font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--band-muted); }
+.real p { margin-top: var(--sp-2); max-width: 46ch; text-wrap: pretty; }
+.sign { margin-top: var(--sp-16); padding-top: var(--sp-4); border-top: 1px solid var(--band-rule); font-size: var(--text-sm); color: var(--band-muted); }
+
+@media (max-width: 40rem) {
+  #hero { padding-block: var(--sp-12) var(--sp-16); }
+  .pair { flex-wrap: nowrap; gap: var(--sp-4); margin-top: var(--sp-12); }
+  .stat { flex: 1 1 0; }
+  .squares { grid-template-columns: repeat(5, 1.25rem); }
+  .stat .what { font-size: var(--text-base); }
+  .row { grid-template-columns: minmax(0, 1fr) 3.75rem 3.75rem; gap: var(--sp-6); }
+  .fixes li { gap: var(--sp-4); }
+  #close { --sp-36: 6rem; }
+  .row .n { font-size: var(--text-lg); }
+  #ledger { padding-block: var(--sp-12); }
+  #stages, #close { padding-block: var(--sp-16); }
+}
+@media print {
+  :root { --paper: oklch(98% 0.004 245); --paper-2: oklch(94% 0.008 245); }
+  #close { background: var(--paper-2); color: var(--ink); }
+  #close h2, .fixes b { color: var(--ink); }
+  .fixes li::before, .real h3, #close .sec-note, .fixes span, .sign { color: var(--neutral-4); }
+  .fixes, .fixes li, .sign { border-color: var(--neutral-1); }
+}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+  <span><b>Lead form to CRM</b> · result record</span>
+  <span>n8n 2.49.9 · same 10 leads before and after</span>
+</div></header>
+<main>
+<div class="wrap">
+<section id="hero" aria-labelledby="h1">
+  <p class="kicker">Result</p>
+  <h1 id="h1">A lead form that saved none of its leads, then all of them.</h1>
+  <p class="lede">Every lead that filled in the form was treated as having no email address. The sales team got 10 warnings, the CRM got 0 contacts, and n8n showed every run as successful. After the fix, all 10 arrived.</p>
+  <div class="pair">
+    <div class="stat before" role="group" aria-label="Before">
+      <p class="label">Before</p>
+      <div class="big-num">0</div>
+      <p class="what">of 10 leads saved in the CRM</p>
+      <div class="squares" role="img" aria-label="0 of 10 leads saved"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="stat after" role="group" aria-label="After">
+      <p class="label">After</p>
+      <div class="big-num">10</div>
+      <p class="what">of 10 leads saved in the CRM</p>
+      <div class="squares" role="img" aria-label="10 of 10 leads saved"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    </div>
+  </div>
+  <p class="squares-note">Each square is one lead. Filled means it reached the CRM.</p>
+</section>
+</div>
+
+<section id="ledger" aria-labelledby="h-ledger"><div class="wrap">
+  <h2 id="h-ledger">What changed, line by line</h2>
+  <p class="sec-note">Counts come from what the three connected services received, not from n8n’s own display.</p>
+  <div class="rows" role="table" aria-label="Before and after counts">
+    <div class="row head" role="row"><span role="columnheader">Measure</span><span role="columnheader">Before</span><span role="columnheader">After</span></div>
+    <div class="row" role="row"><span class="t" role="cell">Leads saved in the CRM<small>The customer list the sales team works from</small></span><span class="n bad" role="cell">0</span><span class="n good" role="cell">10</span></div><div class="row" role="row"><span class="t" role="cell">“New lead” notices sent to the team<small>What the team sees when a lead arrives</small></span><span class="n bad" role="cell">0</span><span class="n good" role="cell">10</span></div><div class="row" role="row"><span class="t" role="cell">“Lead without email” notices sent to the team</span><span class="n bad" role="cell">10</span><span class="n good" role="cell">0</span></div><div class="row" role="row"><span class="t" role="cell">Saves refused for going too fast, then retried and saved<small>The CRM limits how fast it accepts contacts</small></span><span class="n flat" role="cell">0</span><span class="n flat" role="cell">3</span></div><div class="row" role="row"><span class="t" role="cell">Contacts saved with company “unknown”<small>No company could be found for that address</small></span><span class="n flat" role="cell">0</span><span class="n flat" role="cell">2</span></div>
+  </div>
+</div></section>
+
+<section id="stages" aria-labelledby="h-stages"><div class="wrap">
+  <h2 id="h-stages">Two faults, found one after the other</h2>
+  <p class="sec-note">The second fault was hidden behind the first, so the same 10 leads were sent three times.</p>
+  <article class="stage">
+      <div><p class="tag">As found</p>
+      <h3>The form renamed its email field. The workflow kept looking for the old name.</h3>
+      <p>Every lead was sent down the “no email” path. n8n showed 10 of 10 runs as successful, so nothing looked broken.</p></div>
+      <dl>
+        <dt class="bad">0</dt><dd>of 10 leads saved in the CRM</dd>
+        <dt class="bad">10</dt><dd>“Lead without email” notices to the team</dd>
+        <dt class="flat">10</dt><dd>runs shown as successful by n8n</dd>
+      </dl></article>
+  <article class="stage">
+      <div><p class="tag">After fix 1 only</p>
+      <h3>With the field name fixed, a second fault showed: the company lookup’s access token had expired.</h3>
+      <p>Leads now got through, and each one was refused at the lookup. 10 of 10 runs ended in error.</p></div>
+      <dl>
+        <dt class="bad">0</dt><dd>of 10 leads saved in the CRM</dd>
+        <dt class="bad">10</dt><dd>lookups refused (expired token)</dd>
+        <dt class="bad">10</dt><dd>runs ended in error</dd>
+      </dl></article>
+  <article class="stage">
+      <div><p class="tag">After all four fixes</p>
+      <h3>A fresh token, a lookup that can fail without losing the lead, and a save that retries.</h3>
+      <p>The CRM refused 3 saves for arriving too fast. Each was retried and went through.</p></div>
+      <dl>
+        <dt class="good">10</dt><dd>of 10 leads saved in the CRM</dd>
+        <dt class="good">10</dt><dd>“New lead” notices to the team</dd>
+        <dt class="good">10</dt><dd>runs ended successfully</dd>
+      </dl></article>
+</div></section>
+
+<section id="close" aria-labelledby="h-fixes"><div class="wrap">
+  <h2 id="h-fixes">The four fixes</h2>
+  <ol class="fixes"><li><div><b>Read the new field name.</b><span>The email check and the company lookup now read the new field and fall back to the old one.</span></div></li><li><div><b>Replace the expired token.</b><span>The lookup’s credential holds a fresh token. The token is not stored in the workflow file.</span></div></li><li><div><b>Keep going when the lookup fails.</b><span>A failed lookup no longer stops the run. The lead is saved with company “unknown”.</span></div></li><li><div><b>Retry a refused save.</b><span>When the CRM says “too fast”, the save waits a moment and tries again.</span></div></li></ol>
+  <div class="real">
+    <div><h3>Real</h3><p>n8n 2.49.9, the workflow files, the form webhook and every run.</p></div>
+    <div><h3>Stand-ins</h3><p>The company lookup, the CRM and the team notice are small local programs with scripted faults, so each run gives the same numbers.</p></div>
+  </div>
+  <p class="sign">Generated from run-summary.json by build_result.py. Steps and files: README.md and CASE.md.</p>
+</div></section>
+</main>
+</body>
+</html>

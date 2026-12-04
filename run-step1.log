@@ -1,0 +1,16 @@
+stage: step1   workflow: workflow-step1-field-only.json   leads sent: 10
+16:19:23 POST /webhook/lead-form Contact 01 -> HTTP 500 (557 ms)
+16:19:23 POST /webhook/lead-form Contact 02 -> HTTP 500 (42 ms)
+16:19:23 POST /webhook/lead-form Contact 03 -> HTTP 500 (37 ms)
+16:19:23 POST /webhook/lead-form Contact 04 -> HTTP 500 (44 ms)
+16:19:23 POST /webhook/lead-form Contact 05 -> HTTP 500 (41 ms)
+16:19:23 POST /webhook/lead-form Contact 06 -> HTTP 500 (26 ms)
+16:19:23 POST /webhook/lead-form Contact 07 -> HTTP 500 (33 ms)
+16:19:23 POST /webhook/lead-form Contact 08 -> HTTP 500 (26 ms)
+16:19:23 POST /webhook/lead-form Contact 09 -> HTTP 500 (25 ms)
+16:19:23 POST /webhook/lead-form Contact 10 -> HTTP 500 (24 ms)
+n8n executions: 0 success, 10 error
+enrichment service: 0 ok, 10 answered 401
+CRM store: 0 contacts saved, 0 calls answered 429
+team notices: 0 'New lead', 0 'Lead without email'
+RESULT step1: 0 of 10 leads in the CRM
